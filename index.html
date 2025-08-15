@@ -1,0 +1,1164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taniti Tourism - Discover Paradise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .safety-info {
+            background: rgba(255,255,255,0.1);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        
+        /* Navigation */
+        .nav {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 0.5rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .nav-list {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .nav-item {
+            color: #2c3e50;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .nav-item:hover, .nav-item.active {
+            background: #3498db;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%2387CEEB" width="1200" height="600"/><path fill="%23F0E68C" d="M0 400h1200v200H0z"/><circle fill="%23FFD700" cx="1000" cy="100" r="60"/><polygon fill="%2332CD32" points="100,400 200,300 300,400"/><polygon fill="%2332CD32" points="400,400 500,250 600,400"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            background: rgba(255,255,255,0.2);
+            padding: 1rem;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 2px solid white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        /* Page Content */
+        .page {
+            display: none;
+            padding: 2rem 0;
+        }
+        
+        .page.active {
+            display: block;
+        }
+        
+        /* Activities Page */
+        .filters {
+            background: white;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .filter-row {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .filter-select {
+            padding: 8px 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+        }
+        
+        .activities-layout {
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 2rem;
+            align-items: start;
+        }
+        
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .activity-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .activity-image {
+            height: 200px;
+            background: linear-gradient(45deg, #3498db, #2ecc71);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            position: relative;
+        }
+        
+        .age-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: #e74c3c;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .family-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #27ae60;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+        
+        .activity-content {
+            padding: 1.5rem;
+        }
+        
+        .activity-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+        
+        .activity-description {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+        
+        .activity-price {
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 1rem;
+        }
+        
+        .activity-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+        
+        /* Booking Sidebar */
+        .booking-sidebar {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 120px;
+            height: fit-content;
+        }
+        
+        .sidebar-title {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+        
+        .selected-items {
+            margin-bottom: 1.5rem;
+        }
+        
+        .selected-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.5rem;
+            background: #f8f9fa;
+            border-radius: 5px;
+            margin-bottom: 0.5rem;
+        }
+        
+        .remove-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .total-section {
+            border-top: 2px solid #eee;
+            padding-top: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .total-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+        }
+        
+        /* Accommodations */
+        .search-form {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-label {
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .form-input {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        
+        .accommodation-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .accommodation-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .accommodation-card:hover {
+            transform: translateY(-3px);
+        }
+        
+        .accommodation-image {
+            height: 200px;
+            background: linear-gradient(45deg, #f39c12, #e67e22);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .accommodation-content {
+            padding: 1.5rem;
+        }
+        
+        .accommodation-title {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #2c3e50;
+        }
+        
+        .accommodation-amenities {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        
+        .amenity-badge {
+            background: #ecf0f1;
+            color: #2c3e50;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        
+        .accommodation-price {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #e74c3c;
+            margin-bottom: 1rem;
+        }
+        
+        /* Status Messages */
+        .status-message {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            padding: 1rem;
+            border-radius: 5px;
+            color: white;
+            font-weight: bold;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+        
+        .status-message.show {
+            transform: translateX(0);
+        }
+        
+        .status-success {
+            background: #27ae60;
+        }
+        
+        .status-error {
+            background: #e74c3c;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-stats {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .activities-layout {
+                grid-template-columns: 1fr;
+            }
+            
+            .booking-sidebar {
+                position: static;
+                margin-top: 2rem;
+            }
+            
+            .nav-list {
+                justify-content: center;
+                gap: 0.5rem;
+            }
+            
+            .nav-item {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+            
+            .filter-row {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+        
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 10px;
+            width: 80%;
+            max-width: 600px;
+            position: relative;
+        }
+        
+        .close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .close:hover {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">🏝️ Taniti Tourism</div>
+                <div class="safety-info" onclick="showSafetyInfo()">
+                    🛡️ Travel Safe Info
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Navigation -->
+    <nav class="nav">
+        <div class="container">
+            <ul class="nav-list">
+                <li class="nav-item active" onclick="showPage('home')">Home</li>
+                <li class="nav-item" onclick="showPage('activities')">Activities</li>
+                <li class="nav-item" onclick="showPage('stay')">Stay</li>
+                <li class="nav-item" onclick="showPage('dine')">Dine</li>
+                <li class="nav-item" onclick="showPage('plan')">My Itinerary</li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- Home Page -->
+    <div id="home" class="page active">
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Discover Paradise in the Pacific</h1>
+                    <p>Experience the beauty of Taniti Island - where adventure meets tranquility</p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat">
+                            <strong>20+</strong><br>Activities
+                        </div>
+                        <div class="stat">
+                            <strong>Safe</strong><br>Harbor
+                        </div>
+                        <div class="stat">
+                            <strong>Family</strong><br>Friendly
+                        </div>
+                    </div>
+                    
+                    <div class="cta-buttons">
+                        <button class="btn btn-primary" onclick="showPage('activities')">Find Activities</button>
+                        <button class="btn btn-secondary" onclick="showPage('stay')">Book Stay</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section style="padding: 3rem 0; background: white;">
+            <div class="container">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                    <div style="text-align: center; padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+                        <h3 style="color: #2c3e50; margin-bottom: 1rem;">🏖️ Beach & Water</h3>
+                        <p>Pristine beaches around Yellow Leaf Bay with snorkeling and water sports</p>
+                        <button class="btn btn-primary btn-small" onclick="showPage('activities')">Explore</button>
+                    </div>
+                    <div style="text-align: center; padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+                        <h3 style="color: #2c3e50; margin-bottom: 1rem;">🏨 Accommodations</h3>
+                        <p>From luxury resorts to cozy B&Bs - find your perfect island retreat</p>
+                        <button class="btn btn-primary btn-small" onclick="showPage('stay')">Book Now</button>
+                    </div>
+                    <div style="text-align: center; padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+                        <h3 style="color: #2c3e50; margin-bottom: 1rem;">ℹ️ Island Guide</h3>
+                        <p>Everything you need to know: weather, currency, transportation & more</p>
+                        <button class="btn btn-primary btn-small" onclick="showSafetyInfo()">Learn More</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <!-- Activities Page -->
+    <div id="activities" class="page">
+        <div class="container">
+            <h2 style="text-align: center; margin: 2rem 0; color: #2c3e50;">Island Activities & Adventures</h2>
+            
+            <div class="filters">
+                <div class="filter-row">
+                    <label>Age Group:</label>
+                    <select class="filter-select" id="ageFilter" onchange="filterActivities()">
+                        <option value="">All Ages</option>
+                        <option value="family">Family Friendly</option>
+                        <option value="teens">Teens & Adults</option>
+                        <option value="adults">Adults Only</option>
+                    </select>
+                    
+                    <label>Activity Type:</label>
+                    <select class="filter-select" id="typeFilter" onchange="filterActivities()">
+                        <option value="">All Types</option>
+                        <option value="water">Water Activities</option>
+                        <option value="adventure">Adventure</option>
+                        <option value="cultural">Cultural</option>
+                        <option value="nature">Nature</option>
+                    </select>
+                    
+                    <label>Duration:</label>
+                    <select class="filter-select" id="durationFilter" onchange="filterActivities()">
+                        <option value="">Any Duration</option>
+                        <option value="short">1-3 hours</option>
+                        <option value="half">Half Day</option>
+                        <option value="full">Full Day</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="activities-layout">
+                <div class="activities-grid" id="activitiesGrid">
+                    <!-- Activities will be populated by JavaScript -->
+                </div>
+                
+                <div class="booking-sidebar">
+                    <div class="sidebar-title">Selected Activities</div>
+                    <div class="selected-items" id="selectedItems">
+                        <p style="color: #666; text-align: center;">No activities selected</p>
+                    </div>
+                    <div class="total-section">
+                        <div class="total-price" id="totalPrice">Total: $0</div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="bookSelected()">Book Selected Activities</button>
+                        <div style="margin-top: 1rem; text-align: center;">
+                            <small style="color: #666;">Need help? <a href="#" onclick="showHelp()">Chat with us</a></small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Stay Page -->
+    <div id="stay" class="page">
+        <div class="container">
+            <h2 style="text-align: center; margin: 2rem 0; color: #2c3e50;">Accommodations</h2>
+            
+            <div class="search-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Check-in Date</label>
+                        <input type="date" class="form-input" id="checkinDate">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Check-out Date</label>
+                        <input type="date" class="form-input" id="checkoutDate">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Guests</label>
+                        <select class="form-input">
+                            <option>1 Guest</option>
+                            <option>2 Guests</option>
+                            <option>3 Guests</option>
+                            <option>4 Guests</option>
+                            <option>5+ Guests</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Property Type</label>
+                        <select class="form-input">
+                            <option>All Types</option>
+                            <option>Hotels</option>
+                            <option>Resorts</option>
+                            <option>B&B</option>
+                            <option>Private Rentals</option>
+                        </select>
+                    </div>
+                </div>
+                <button class="btn btn-primary">Search Available Accommodations</button>
+            </div>
+            
+            <div class="accommodation-grid" id="accommodationGrid">
+                <!-- Accommodations will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- Dine Page -->
+    <div id="dine" class="page">
+        <div class="container" style="padding: 3rem 0;">
+            <h2 style="text-align: center; margin: 2rem 0; color: #2c3e50;">Dining Options</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem;">
+                <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <h3 style="color: #2c3e50; margin-bottom: 1rem;">🐟 Local Cuisine (5 restaurants)</h3>
+                    <p>Fresh fish and rice dishes prepared with traditional island flavors</p>
+                    <div style="margin-top: 1rem;">
+                        <span style="background: #27ae60; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Family Friendly</span>
+                    </div>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <h3 style="color: #2c3e50; margin-bottom: 1rem;">🍔 American Style (3 restaurants)</h3>
+                    <p>Familiar favorites with burgers, steaks, and comfort food classics</p>
+                    <div style="margin-top: 1rem;">
+                        <span style="background: #27ae60; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Family Friendly</span>
+                    </div>
+                </div>
+                <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1);">
+                    <h3 style="color: #2c3e50; margin-bottom: 1rem;">🍜 Pan-Asian Fusion (2 restaurants)</h3>
+                    <p>Diverse Asian cuisines with fresh ingredients and bold flavors</p>
+                    <div style="margin-top: 1rem;">
+                        <span style="background: #e67e22; color: white; padding: 4px 8px; border-radius: 12px; font-size: 0.8rem;">Varied Options</span>
+                    </div>
+                </div>
+            </div>
+            <div style="background: #fff3cd; border: 1px solid #ffeaa7; padding: 1rem; border-radius: 5px; margin-top: 2rem;">
+                <strong>⏰ Alcohol Service Hours:</strong> Midnight to 9:00 AM - No alcohol service<br>
+                <strong>🎉 Holiday Notice:</strong> Many restaurants close on national holidays - plan accordingly
+            </div>
+        </div>
+    </div>
+    
+    <!-- Plan/Itinerary Page -->
+    <div id="plan" class="page">
+        <div class="container" style="padding: 3rem 0;">
+            <h2 style="text-align: center; margin: 2rem 0; color: #2c3e50;">My Itinerary</h2>
+            <div style="background: white; padding: 2rem; border-radius: 10px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); text-align: center;">
+                <h3 style="color: #2c3e50; margin-bottom: 1rem;">Plan Your Perfect Trip</h3>
+                <p style="margin-bottom: 2rem;">Build your itinerary by selecting activities and accommodations</p>
+                <div id="itineraryContent" style="min-height: 200px;">
+                    <p style="color: #666;">Your selected activities and bookings will appear here</p>
+                </div>
+                <button class="btn btn-secondary" onclick="showPage('activities')">Add Activities</button>
+                <button class="btn btn-secondary" onclick="showPage('stay')">Add Accommodations</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Status Message -->
+    <div id="statusMessage" class="status-message">
+        <span id="statusText"></span>
+    </div>
+    
+    <!-- Safety Info Modal -->
+    <div id="safetyModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeSafetyModal()">&times;</span>
+            <h3 style="color: #2c3e50; margin-bottom: 1rem;">🛡️ Travel Safety Information</h3>
+            <div style="margin-bottom: 1rem;">
+                <strong>Emergency Contacts:</strong><br>
+                Hospital: +1-555-TANITI<br>
+                Police: +1-555-HELP<br>
+                Tourist Assistance: +1-555-INFO
+            </div>
+            <div style="margin-bottom: 1rem;">
+                <strong>Safety Tips:</strong><br>
+                • Violent crime is very rare on Taniti<br>
+                • Be aware of petty crimes in tourist areas<br>
+                • Hospital has multilingual staff<br>
+                • Power outlets are 120V (US standard)<br>
+                • US Dollar accepted everywhere
+            </div>
+            <div>
+                <strong>Language:</strong><br>
+                • English widely spoken by younger Tanitians<br>
+                • Limited English in rural areas<br>
+                • Hospital staff multilingual
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Sample data
+        const activities = [
+            {
+                id: 1,
+                name: 'Snorkeling Adventure',
+                type: 'water',
+                ageGroup: 'family',
+                duration: 'short',
+                price: 45,
+                description: 'Explore the vibrant coral reefs around Yellow Leaf Bay',
+                image: '🐠 Snorkeling',
+                familyFriendly: true,
+                ageRange: '8+'
+            },
+            {
+                id: 2,
+                name: 'Volcano Helicopter Tour',
+                type: 'adventure',
+                ageGroup: 'family',
+                duration: 'short',
+                price: 150,
+                description: 'Aerial views of Taniti\'s active volcano and rainforest',
+                image: '🚁 Helicopter',
+                familyFriendly: true,
+                ageRange: '5+'
+            },
+            {
+                id: 3,
+                name: 'Rainforest Zip-lining',
+                type: 'adventure',
+                ageGroup: 'teens',
+                duration: 'half',
+                price: 75,
+                description: 'Thrilling zip-line course through the tropical canopy',
+                image: '🌲 Zip-line',
+                familyFriendly: false,
+                ageRange: '12+'
+            },
+            {
+                id: 4,
+                name: 'Cultural Museum Tour',
+                type: 'cultural',
+                ageGroup: 'family',
+                duration: 'short',
+                price: 25,
+                description: 'Learn about Tanitian history and native culture',
+                image: '🏛️ Museum',
+                familyFriendly: true,
+                ageRange: 'All ages'
+            },
+            {
+                id: 5,
+                name: 'Deep Sea Fishing',
+                type: 'water',
+                ageGroup: 'teens',
+                duration: 'full',
+                price: 120,
+                description: 'Half-day chartered fishing expedition',
+                image: '🎣 Fishing',
+                familyFriendly: false,
+                ageRange: '14+'
+            },
+            {
+                id: 6,
+                name: 'Beach Volleyball & Games',
+                type: 'water',
+                ageGroup: 'family',
+                duration: 'short',
+                price: 20,
+                description: 'Organized beach games for all skill levels',
+                image: '🏐 Beach Games',
+                familyFriendly: true,
+                ageRange: '6+'
+            }
+        ];
+        
+        const accommodations = [
+            {
+                id: 1,
+                name: 'Taniti Grand Resort',
+                type: 'resort',
+                price: 280,
+                description: 'Luxury 4-star beachfront resort',
+                amenities: ['Pool', 'Spa', 'Restaurant', 'WiFi', 'Family Rooms'],
+                image: '🏨 Luxury Resort'
+            },
+            {
+                id: 2,
+                name: 'Island Family Hotel',
+                type: 'hotel',
+                price: 120,
+                description: 'Comfortable family-friendly accommodations',
+                amenities: ['Pool', 'Restaurant', 'WiFi', 'Family Rooms'],
+                image: '🏨 Family Hotel'
+            },
+            {
+                id: 3,
+                name: 'Merriton Bay B&B',
+                type: 'bnb',
+                price: 85,
+                description: 'Cozy bed & breakfast near Yellow Leaf Bay',
+                amenities: ['Breakfast', 'WiFi', 'Garden'],
+                image: '🏡 B&B'
+            },
+            {
+                id: 4,
+                name: 'Tropical Hostel',
+                type: 'hostel',
+                price: 35,
+                description: 'Budget-friendly backpacker accommodation',
+                amenities: ['Shared Kitchen', 'WiFi', 'Common Area'],
+                image: '🏠 Hostel'
+            }
+        ];
+        
+        let selectedActivities = [];
+        let currentPage = 'home';
+        
+        // Page navigation
+        function showPage(pageId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Remove active class from nav items
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Add active class to clicked nav item
+            event.target.classList.add('active');
+            
+            currentPage = pageId;
+            
+            // Load page content
+            if (pageId === 'activities') {
+                loadActivities();
+            } else if (pageId === 'stay') {
+                loadAccommodations();
+            } else if (pageId === 'plan') {
+                updateItinerary();
+            }
+        }
+        
+        // Load activities
+        function loadActivities() {
+            const grid = document.getElementById('activitiesGrid');
+            grid.innerHTML = activities.map(activity => `
+                <div class="activity-card" data-type="${activity.type}" data-age="${activity.ageGroup}" data-duration="${activity.duration}">
+                    <div class="activity-image">
+                        ${activity.image}
+                        ${activity.familyFriendly ? '<div class="family-badge">Family Friendly</div>' : ''}
+                        <div class="age-badge">${activity.ageRange}</div>
+                    </div>
+                    <div class="activity-content">
+                        <div class="activity-title">${activity.name}</div>
+                        <div class="activity-description">${activity.description}</div>
+                        <div class="activity-price">${activity.price} per person</div>
+                        <div class="activity-actions">
+                            <button class="btn btn-primary btn-small" onclick="addToCart(${activity.id})">Add to Cart</button>
+                            <button class="btn btn-secondary btn-small" onclick="viewDetails(${activity.id})">Details</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Load accommodations
+        function loadAccommodations() {
+            const grid = document.getElementById('accommodationGrid');
+            grid.innerHTML = accommodations.map(accommodation => `
+                <div class="accommodation-card">
+                    <div class="accommodation-image">
+                        ${accommodation.image}
+                    </div>
+                    <div class="accommodation-content">
+                        <div class="accommodation-title">${accommodation.name}</div>
+                        <div class="activity-description">${accommodation.description}</div>
+                        <div class="accommodation-amenities">
+                            ${accommodation.amenities.map(amenity => `<span class="amenity-badge">${amenity}</span>`).join('')}
+                        </div>
+                        <div class="accommodation-price">${accommodation.price} per night</div>
+                        <div class="activity-actions">
+                            <button class="btn btn-primary btn-small">Book Now</button>
+                            <button class="btn btn-secondary btn-small">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+        
+        // Filter activities
+        function filterActivities() {
+            const ageFilter = document.getElementById('ageFilter').value;
+            const typeFilter = document.getElementById('typeFilter').value;
+            const durationFilter = document.getElementById('durationFilter').value;
+            
+            const cards = document.querySelectorAll('.activity-card');
+            cards.forEach(card => {
+                const matchesAge = !ageFilter || card.dataset.age === ageFilter;
+                const matchesType = !typeFilter || card.dataset.type === typeFilter;
+                const matchesDuration = !durationFilter || card.dataset.duration === durationFilter;
+                
+                if (matchesAge && matchesType && matchesDuration) {
+                    card.style.display = 'block';
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+        }
+        
+        // Add activity to cart
+        function addToCart(activityId) {
+            const activity = activities.find(a => a.id === activityId);
+            if (activity && !selectedActivities.find(a => a.id === activityId)) {
+                selectedActivities.push(activity);
+                updateBookingSidebar();
+                showStatusMessage('Activity added to cart!', 'success');
+            }
+        }
+        
+        // Remove from cart
+        function removeFromCart(activityId) {
+            selectedActivities = selectedActivities.filter(a => a.id !== activityId);
+            updateBookingSidebar();
+            showStatusMessage('Activity removed from cart', 'success');
+        }
+        
+        // Update booking sidebar
+        function updateBookingSidebar() {
+            const container = document.getElementById('selectedItems');
+            const totalElement = document.getElementById('totalPrice');
+            
+            if (selectedActivities.length === 0) {
+                container.innerHTML = '<p style="color: #666; text-align: center;">No activities selected</p>';
+                totalElement.textContent = 'Total: $0';
+            } else {
+                container.innerHTML = selectedActivities.map(activity => `
+                    <div class="selected-item">
+                        <div>
+                            <strong>${activity.name}</strong><br>
+                            <small>${activity.price} per person</small>
+                        </div>
+                        <button class="remove-btn" onclick="removeFromCart(${activity.id})" title="Remove">×</button>
+                    </div>
+                `).join('');
+                
+                const total = selectedActivities.reduce((sum, activity) => sum + activity.price, 0);
+                totalElement.textContent = `Total: ${total}`;
+            }
+        }
+        
+        // Update itinerary page
+        function updateItinerary() {
+            const container = document.getElementById('itineraryContent');
+            if (selectedActivities.length === 0) {
+                container.innerHTML = '<p style="color: #666;">Your selected activities and bookings will appear here</p>';
+            } else {
+                const total = selectedActivities.reduce((sum, activity) => sum + activity.price, 0);
+                container.innerHTML = `
+                    <div style="text-align: left; max-width: 600px; margin: 0 auto;">
+                        <h4 style="color: #2c3e50; margin-bottom: 1rem;">Selected Activities:</h4>
+                        ${selectedActivities.map(activity => `
+                            <div style="display: flex; justify-content: space-between; padding: 0.5rem; background: #f8f9fa; margin-bottom: 0.5rem; border-radius: 5px;">
+                                <div>
+                                    <strong>${activity.name}</strong><br>
+                                    <small style="color: #666;">${activity.description}</small>
+                                </div>
+                                <div style="text-align: right;">
+                                    <strong>${activity.price}</strong><br>
+                                    <small>per person</small>
+                                </div>
+                            </div>
+                        `).join('')}
+                        <div style="border-top: 2px solid #eee; padding-top: 1rem; margin-top: 1rem;">
+                            <h4 style="color: #2c3e50;">Total Activity Cost: ${total}</h4>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+        
+        // Book selected activities
+        function bookSelected() {
+            if (selectedActivities.length === 0) {
+                showStatusMessage('Please select activities first', 'error');
+                return;
+            }
+            
+            const total = selectedActivities.reduce((sum, activity) => sum + activity.price, 0);
+            showStatusMessage(`Booking ${selectedActivities.length} activities for ${total}`, 'success');
+            
+            // Simulate booking process
+            setTimeout(() => {
+                showStatusMessage('Booking confirmed! Check your email for details.', 'success');
+            }, 2000);
+        }
+        
+        // Show status message
+        function showStatusMessage(message, type) {
+            const statusElement = document.getElementById('statusMessage');
+            const textElement = document.getElementById('statusText');
+            
+            textElement.textContent = message;
+            statusElement.className = `status-message status-${type} show`;
+            
+            setTimeout(() => {
+                statusElement.classList.remove('show');
+            }, 3000);
+        }
+        
+        // View activity details
+        function viewDetails(activityId) {
+            const activity = activities.find(a => a.id === activityId);
+            showStatusMessage(`Viewing details for ${activity.name}`, 'success');
+        }
+        
+        // Show safety information
+        function showSafetyInfo() {
+            document.getElementById('safetyModal').style.display = 'block';
+        }
+        
+        // Close safety modal
+        function closeSafetyModal() {
+            document.getElementById('safetyModal').style.display = 'none';
+        }
+        
+        // Show help
+        function showHelp() {
+            showStatusMessage('Chat feature would open here - connecting you to our support team', 'success');
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('safetyModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+        
+        // Set default dates
+        function setDefaultDates() {
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const nextWeek = new Date(today);
+            nextWeek.setDate(nextWeek.getDate() + 7);
+            
+            document.getElementById('checkinDate').value = tomorrow.toISOString().split('T')[0];
+            document.getElementById('checkoutDate').value = nextWeek.toISOString().split('T')[0];
+        }
+        
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', function() {
+            loadActivities();
+            setDefaultDates();
+            updateBookingSidebar();
+        });
+    </script>
+</body>
+</html>
